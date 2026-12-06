@@ -2,3 +2,8 @@ bin/
 test
 linreg
 bin/
+gmon.out
+adv_*/
+vt_*/
+prof/perf.data
+prof/cg_*.out
