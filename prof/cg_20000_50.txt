@@ -1,0 +1,257 @@
+--------------------------------------------------------------------------------
+I1 cache:         32768 B, 64 B, 8-way associative
+D1 cache:         49152 B, 64 B, 12-way associative
+LL cache:         50331648 B, 64 B, 12-way associative
+Command:          ./bin/lr_vg 20000 50 42 0.5 gauss
+Data file:        prof/cg_20000_50.out
+Events recorded:  Ir I1mr ILmr Dr D1mr DLmr Dw D1mw DLmw
+Events shown:     Ir I1mr ILmr Dr D1mr DLmr Dw D1mw DLmw
+Event sort order: Ir I1mr ILmr Dr D1mr DLmr Dw D1mw DLmw
+Thresholds:       0.1 100 100 100 100 100 100 100 100
+Include dirs:     
+User annotated:   
+Auto-annotation:  on
+
+--------------------------------------------------------------------------------
+Ir                   I1mr           ILmr           Dr                   D1mr                DLmr           Dw                  D1mw             DLmw             
+--------------------------------------------------------------------------------
+511,237,588 (100.0%) 1,430 (100.0%) 1,389 (100.0%) 151,926,611 (100.0%) 93,128,629 (100.0%) 2,463 (100.0%) 15,089,460 (100.0%) 131,165 (100.0%) 128,784 (100.0%)  PROGRAM TOTALS
+
+--------------------------------------------------------------------------------
+Ir                   I1mr           ILmr           Dr                   D1mr                DLmr           Dw                 D1mw             DLmw              file:function
+--------------------------------------------------------------------------------
+300,028,026 (58.69%)     3 ( 0.21%)     3 ( 0.22%) 100,000,006 (65.82%) 92,000,026 (98.79%)     0              2,505 ( 0.02%)   2,500 ( 1.91%)     311 ( 0.24%)  /home/ulc/cursos/curso363/projects/hpctools_linearregression/src/gemm.c:compute_XtX
+144,415,961 (28.25%) 1,166 (81.54%) 1,135 (81.71%)  39,539,693 (26.03%)      2,401 ( 0.00%) 1,576 (63.99%) 6,882,796 (45.61%)   1,077 ( 0.82%)     965 ( 0.75%)  ???:???
+ 46,920,000 ( 9.18%)     3 ( 0.21%)     3 ( 0.22%)   8,160,000 ( 5.37%)          0              0          5,100,000 (33.80%)       0                0           /home/ulc/cursos/curso363/projects/hpctools_linearregression/src/rng.c:rng_gaussian
+  9,380,387 ( 1.83%)     4 ( 0.28%)     4 ( 0.29%)   2,120,107 ( 1.40%)          2 ( 0.00%)     1 ( 0.04%) 3,060,111 (20.28%) 127,506 (97.21%) 127,486 (98.99%)  /home/ulc/cursos/curso363/projects/hpctools_linearregression/src/linreg.c:generate_data
+  6,000,566 ( 1.17%)     2 ( 0.14%)     2 ( 0.14%)   2,000,002 ( 1.32%)  1,125,051 ( 1.21%)     0                 51 ( 0.00%)      50 ( 0.04%)       6 ( 0.00%)  /home/ulc/cursos/curso363/projects/hpctools_linearregression/src/gemv.c:compute_Xty
+  4,080,000 ( 0.80%)     1 ( 0.07%)     1 ( 0.07%)           0                   0              0                  0                0                0           ???:log
+
+--------------------------------------------------------------------------------
+-- Auto-annotated source: /home/ulc/cursos/curso363/projects/hpctools_linearregression/src/gemm.c
+--------------------------------------------------------------------------------
+Ir                   I1mr       ILmr       Dr                   D1mr                DLmr       Dw             D1mw           DLmw         
+
+-- line 7 ----------------------------------------
+          .          .          .                    .                   .          .              .              .            .            *   X   is N x p (row-major): X[i*p + j] is element (i,j)
+          .          .          .                    .                   .          .              .              .            .            *   XtX is p x p (row-major, caller-allocated): XtX[a*p + b] is element (a,b)
+          .          .          .                    .                   .          .              .              .            .            *
+          .          .          .                    .                   .          .              .              .            .            *   XtX[a][b] = sum over i=0..N-1 of X[i][a] * X[i][b]
+          .          .          .                    .                   .          .              .              .            .            *
+          .          .          .                    .                   .          .              .              .            .            * Naive triple-nested loop. No blocking, no manual vectorization.
+          .          .          .                    .                   .          .              .              .            .            * ---------------------------------------------------------------------- */
+          .          .          .                    .                   .          .              .              .            .           void compute_XtX(const double X[], double XtX[], int N, int p)
+         15 ( 0.00%) 0          0                    0                   0          0              5 ( 0.00%)     0            0           {
+          .          .          .                    .                   .          .              .              .            .           
+          .          .          .                    .                   .          .              .              .            .             /* TODO: implement XtX = X^T * X here. */
+        255 ( 0.00%) 2 ( 0.14%) 2 ( 0.14%)           0                   0          0              0              0            0             for (int a = 0; a < p; a++)
+          .          .          .                    .                   .          .              .              .            .             {
+     10,050 ( 0.00%) 0          0                    0                   0          0              0              0            0               for (int b = 0; b < p; b++)
+          .          .          .                    .                   .          .              .              .            .               {
+      2,700 ( 0.00%) 1 ( 0.07%) 1 ( 0.07%)           0                   0          0              0              0            0                 double sum = 0.0;
+200,012,500 (39.12%) 0          0                    0                   0          0              0              0            0                 for (int i = 0; i < N; i++)
+          .          .          .                    .                   .          .              .              .            .                 {
+100,000,000 (19.56%) 0          0          100,000,000 (65.82%) 92,000,024 (98.79%) 0              0              0            0                   sum += X[i * p + a] * X[p * i + b];
+          .          .          .                    .                   .          .              .              .            .                 }
+      2,500 ( 0.00%) 0          0                    0                   0          0          2,500 ( 0.02%) 2,500 ( 1.91%) 311 ( 0.24%)        XtX[a * p + b] = sum;
+          .          .          .                    .                   .          .              .              .            .               }
+          .          .          .                    .                   .          .              .              .            .             }
+          6 ( 0.00%) 0          0                    6 ( 0.00%)          2 ( 0.00%) 0              0              0            0           }
+
+--------------------------------------------------------------------------------
+-- Auto-annotated source: /home/ulc/cursos/curso363/projects/hpctools_linearregression/src/linreg.c
+--------------------------------------------------------------------------------
+Ir                 I1mr       ILmr       Dr                 D1mr       DLmr       Dw                 D1mw             DLmw             
+
+-- line 42 ----------------------------------------
+        .          .          .                  .          .          .                  .                .                .            *   X          : N x p, row-major, entries ~ N(0,1)
+        .          .          .                  .          .          .                  .                .                .            *   beta_true  : p, entries ~ Uniform(-5, 5)
+        .          .          .                  .          .          .                  .                .                .            *   y          : N,  y = X * beta_true + noise, noise ~ N(0, noise_std^2)
+        .          .          .                  .          .          .                  .                .                .            *
+        .          .          .                  .          .          .                  .                .                .            * All arrays are caller-allocated.
+        .          .          .                  .          .          .                  .                .                .            * ---------------------------------------------------------------------- */
+        .          .          .                  .          .          .                  .                .                .           void generate_data(double *X, double *beta_true, double *y,
+        .          .          .                  .          .          .                  .                .                .                              int N, int p, double noise_std)
+       13 ( 0.00%) 0          0                  0          0          0                  9 ( 0.00%)       0                0           {
+      156 ( 0.00%) 1 ( 0.07%) 1 ( 0.07%)         0          0          0                  0                0                0             for (int j = 0; j < p; j++)
+        .          .          .                  .          .          .                  .                .                .             {
+      200 ( 0.00%) 0          0                100 ( 0.00%) 1 ( 0.00%) 1 ( 0.04%)       100 ( 0.00%)       6 ( 0.00%)       6 ( 0.00%)      beta_true[j] = -5.0 + 10.0 * rng_uniform();
+        .          .          .                  .          .          .                  .                .                .             }
+        .          .          .                  .          .          .                  .                .                .           
+   80,010 ( 0.02%) 1 ( 0.07%) 1 ( 0.07%)    20,000 ( 0.01%) 0          0                  2 ( 0.00%)       0                0             for (int i = 0; i < N; i++)
+        .          .          .                  .          .          .                  .                .                .             {
+  120,000 ( 0.02%) 1 ( 0.07%) 1 ( 0.07%)    20,000 ( 0.01%) 0          0             20,000 ( 0.13%)       0                0               double pred = 0.0;
+4,100,000 ( 0.80%) 0          0             40,000 ( 0.03%) 0          0                  0                0                0               for (int j = 0; j < p; j++)
+        .          .          .                  .          .          .                  .                .                .               {
+1,000,000 ( 0.20%) 0          0                  0          0          0          1,000,000 ( 6.63%)       0                0                 double xij = rng_gaussian();
+1,000,000 ( 0.20%) 0          0                  0          0          0          1,000,000 ( 6.63%) 125,000 (95.30%) 125,000 (97.06%)        X[i * p + j] = xij;
+3,000,000 ( 0.59%) 0          0          2,000,000 ( 1.32%) 0          0          1,000,000 ( 6.63%)       0                0                 pred += xij * beta_true[j];
+        .          .          .                  .          .          .                  .                .                .               }
+   80,000 ( 0.02%) 1 ( 0.07%) 1 ( 0.07%)    40,000 ( 0.03%) 0          0             40,000 ( 0.27%)   2,500 ( 1.91%)   2,480 ( 1.93%)      y[i] = pred + noise_std * rng_gaussian();
+        .          .          .                  .          .          .                  .                .                .             }
+        8 ( 0.00%) 0          0                  7 ( 0.00%) 1 ( 0.00%) 0                  0                0                0           }
+        .          .          .                  .          .          .                  .                .                .           
+        .          .          .                  .          .          .                  .                .                .           /* -------------------------------------------------------------------------
+        .          .          .                  .          .          .                  .                .                .            * check_solution (DO NOT MODIFY)
+        .          .          .                  .          .          .                  .                .                .            *
+        .          .          .                  .          .          .                  .                .                .            * Reports the max-norm and RMS difference between the computed beta and
+        .          .          .                  .          .          .                  .                .                .            * the ground-truth beta_true used to generate the data.
+        .          .          .                  .          .          .                  .                .                .            * ---------------------------------------------------------------------- */
+        .          .          .                  .          .          .                  .                .                .           static void check_solution(const double *beta, const double *beta_true, int p)
+        .          .          .                  .          .          .                  .                .                .           {
+       54 ( 0.00%) 0          0                  1 ( 0.00%) 0          0                  0                0                0             double max_diff = 0.0, sum_sq = 0.0;
+        .          .          .                  .          .          .                  .                .                .           
+      153 ( 0.00%) 0          0                  0          0          0                  0                0                0             for (int j = 0; j < p; j++)
+        .          .          .                  .          .          .                  .                .                .             {
+      150 ( 0.00%) 1 ( 0.07%) 1 ( 0.07%)       100 ( 0.00%) 7 ( 0.00%) 0                  0                0                0               double diff = fabs(beta[j] - beta_true[j]);
+        .          .          .                  .          .          .                  .                .                .               if (diff > max_diff)
+       50 ( 0.00%) 0          0                  0          0          0                  0                0                0                 max_diff = diff;
+       50 ( 0.00%) 0          0                  0          0          0                  0                0                0               sum_sq += diff * diff;
+        .          .          .                  .          .          .                  .                .                .             }
+        .          .          .                  .          .          .                  .                .                .           
+        6 ( 0.00%) 0          0                  0          0          0                  3 ( 0.00%)       0                0             double rms = sqrt(sum_sq / p);
+        .          .          .                  .          .          .                  .                .                .             printf("Max |beta - beta_true|: %.6f\n", max_diff);
+        .          .          .                  .          .          .                  .                .                .             printf("RMS |beta - beta_true|: %.6f\n", rms);
+        .          .          .                  .          .          .                  .                .                .           }
+        .          .          .                  .          .          .                  .                .                .           
+        .          .          .                  .          .          .                  .                .                .           /* -------------------------------------------------------------------------
+        .          .          .                  .          .          .                  .                .                .            * main (DO NOT MODIFY, beyond adapting reporting/logging as needed)
+        .          .          .                  .          .          .                  .                .                .            * ---------------------------------------------------------------------- */
+        .          .          .                  .          .          .                  .                .                .           int main(int argc, char **argv)
+       11 ( 0.00%) 2 ( 0.14%) 2 ( 0.14%)         1 ( 0.00%) 0          0                  7 ( 0.00%)       0                0           {
+        3 ( 0.00%) 0          0                  0          0          0                  0                0                0             if (argc < 3)
+        .          .          .                  .          .          .                  .                .                .             {
+        .          .          .                  .          .          .                  .                .                .               fprintf(stderr, "Usage: %s N p [seed] [noise_std]\n", argv[0]);
+        .          .          .                  .          .          .                  .                .                .               return 1;
+        .          .          .                  .          .          .                  .                .                .             }
+        .          .          .                  .          .          .                  .                .                .           
+        .          .          .                  .          .          .                  .                .                .             int N = atoi(argv[1]);
+        .          .          .                  .          .          .                  .                .                .             int p = atoi(argv[2]);
+        3 ( 0.00%) 1 ( 0.07%) 1 ( 0.07%)         0          0          0                  0                0                0             unsigned int seed = (argc > 3) ? (unsigned int)atoi(argv[3]) : 42u;
+        2 ( 0.00%) 0          0                  0          0          0                  0                0                0             double noise_std = (argc > 4) ? atof(argv[4]) : 0.5;
+        .          .          .                  .          .          .                  .                .                .             
+       14 ( 0.00%) 1 ( 0.07%) 1 ( 0.07%)         1 ( 0.00%) 0          0                  2 ( 0.00%)       0                0             int use_gj = (argc > 5) && (strcmp(argv[5], "gj") == 0);
+        .          .          .                  .          .          .                  .                .                .             printf("Solver: %s\n", use_gj ? "Gauss-Jordan" : "Gaussian elimination");
+        .          .          .                  .          .          .                  .                .                .           
+        .          .          .                  .          .          .                  .                .                .             printf("Config: N=%d p=%d seed=%u noise_std=%.3f\n", N, p, seed, noise_std);
+        .          .          .                  .          .          .                  .                .                .           
+        2 ( 0.00%) 0          0                  0          0          0                  1 ( 0.00%)       0                0             rng_seed(seed);
+        .          .          .                  .          .          .                  .                .                .           
+        7 ( 0.00%) 1 ( 0.07%) 1 ( 0.07%)         0          0          0                  1 ( 0.00%)       0                0             double *X = malloc((size_t)N * p * sizeof(double));
+        4 ( 0.00%) 0          0                  0          0          0                  1 ( 0.00%)       0                0             double *beta_true = malloc((size_t)p * sizeof(double));
+        3 ( 0.00%) 0          0                  0          0          0                  2 ( 0.00%)       0                0             double *y = malloc((size_t)N * sizeof(double));
+        4 ( 0.00%) 0          0                  0          0          0                  1 ( 0.00%)       0                0             double *XtX = malloc((size_t)p * p * sizeof(double));
+        3 ( 0.00%) 0          0                  0          0          0                  1 ( 0.00%)       0                0             double *Xty = malloc((size_t)p * sizeof(double));
+        3 ( 0.00%) 1 ( 0.07%) 1 ( 0.07%)         0          0          0                  1 ( 0.00%)       0                0             double *beta = malloc((size_t)p * sizeof(double));
+        .          .          .                  .          .          .                  .                .                .           
+       12 ( 0.00%) 1 ( 0.07%) 1 ( 0.07%)         1 ( 0.00%) 0          0                  0                0                0             if (!X || !beta_true || !y || !XtX || !Xty || !beta)
+        .          .          .                  .          .          .                  .                .                .             {
+        .          .          .                  .          .          .                  .                .                .               fprintf(stderr, "Allocation failed (try smaller N/p).\n");
+        .          .          .                  .          .          .                  .                .                .               return 1;
+        .          .          .                  .          .          .                  .                .                .             }
+        .          .          .                  .          .          .                  .                .                .           
+        7 ( 0.00%) 0          0                  3 ( 0.00%) 0          0                  1 ( 0.00%)       0                0             generate_data(X, beta_true, y, N, p, noise_std);
+        .          .          .                  .          .          .                  .                .                .           
+        .          .          .                  .          .          .                  .                .                .             /* --- Timed region: only the compute kernels, not data generation --- */
+        .          .          .                  .          .          .                  .                .                .             struct timespec t0, t1, t2, t3;
+        .          .          .                  .          .          .                  .                .                .           
+        .          .          .                  .          .          .                  .                .                .             timestamp(&t0);
+        5 ( 0.00%) 1 ( 0.07%) 1 ( 0.07%)         1 ( 0.00%) 0          0                  1 ( 0.00%)       0                0             compute_XtX(X, XtX, N, p);
+        .          .          .                  .          .          .                  .                .                .             timestamp(&t1);
+        .          .          .                  .          .          .                  .                .                .           
+        6 ( 0.00%) 0          0                  2 ( 0.00%) 0          0                  1 ( 0.00%)       0                0             compute_Xty(X, y, Xty, N, p);
+        .          .          .                  .          .          .                  .                .                .             timestamp(&t2);
+        .          .          .                  .          .          .                  .                .                .           
+        2 ( 0.00%) 0          0                  1 ( 0.00%) 0          0                  0                0                0             if (use_gj)
+        4 ( 0.00%) 1 ( 0.07%) 1 ( 0.07%)         0          0          0                  0                0                0               gauss_jordan_solve(XtX, Xty, beta, p);
+        .          .          .                  .          .          .                  .                .                .             else
+        2 ( 0.00%) 1 ( 0.07%) 1 ( 0.07%)         0          0          0                  1 ( 0.00%)       0                0               gaussian_elimination_solve(XtX, Xty, beta, p);  
+        .          .          .                  .          .          .                  .                .                .               
+        .          .          .                  .          .          .                  .                .                .             timestamp(&t3);
+        .          .          .                  .          .          .                  .                .                .           
+        .          .          .                  .          .          .                  .                .                .             check_solution(beta, beta_true, p);
+        .          .          .                  .          .          .                  .                .                .           
+        .          .          .                  .          .          .                  .                .                .             // Print times:
+        .          .          .                  .          .          .                  .                .                .             // printf("Time taken by ...: %.2f s\n", diff_seconds(&t1, &t0));
+        .          .          .                  .          .          .                  .                .                .             printf("XtX time:   %.6f s\n", diff_seconds(&t0, &t1));
+        .          .          .                  .          .          .                  .                .                .             printf("Xty time:   %.6f s\n", diff_seconds(&t1, &t2));
+        .          .          .                  .          .          .                  .                .                .             printf("Solve time: %.6f s\n", diff_seconds(&t2, &t3));
+        .          .          .                  .          .          .                  .                .                .             printf("Total time: %.6f s\n", diff_seconds(&t0, &t3));
+        .          .          .                  .          .          .                  .                .                .           
+        2 ( 0.00%) 0          0                  0          0          0                  1 ( 0.00%)       0                0             free(X);
+        2 ( 0.00%) 0          0                  0          0          0                  1 ( 0.00%)       0                0             free(beta_true);
+        2 ( 0.00%) 0          0                  1 ( 0.00%) 0          0                  1 ( 0.00%)       0                0             free(y);
+        2 ( 0.00%) 0          0                  0          0          0                  1 ( 0.00%)       0                0             free(XtX);
+        2 ( 0.00%) 0          0                  0          0          0                  1 ( 0.00%)       0                0             free(Xty);
+        2 ( 0.00%) 0          0                  0          0          0                  1 ( 0.00%)       0                0             free(beta);
+        .          .          .                  .          .          .                  .                .                .           
+        1 ( 0.00%) 0          0                  0          0          0                  0                0                0             return 0;
+       11 ( 0.00%) 0          0                  9 ( 0.00%) 1 ( 0.00%) 0                  0                0                0           }
+
+--------------------------------------------------------------------------------
+-- Auto-annotated source: /home/ulc/cursos/curso363/projects/hpctools_linearregression/src/gemv.c
+--------------------------------------------------------------------------------
+Ir                 I1mr       ILmr       Dr                 D1mr               DLmr       Dw          D1mw        DLmw       
+
+-- line 4 ----------------------------------------
+        .          .          .                  .                  .          .           .           .          .            * Compute Xty = X^T * y, where:
+        .          .          .                  .                  .          .           .           .          .            *   X   is N x p (row-major)
+        .          .          .                  .                  .          .           .           .          .            *   y   is N     (vector)
+        .          .          .                  .                  .          .           .           .          .            *   Xty is p     (output, caller-allocated)
+        .          .          .                  .                  .          .           .           .          .            *
+        .          .          .                  .                  .          .           .           .          .            *   Xty[a] = sum over i=0..N-1 of X[i][a] * y[i]
+        .          .          .                  .                  .          .           .           .          .            * ---------------------------------------------------------------------- */
+        .          .          .                  .                  .          .           .           .          .           void compute_Xty(const double X[], const double y[], double Xty[],
+        4 ( 0.00%) 0          0                  0                  0          0           1 ( 0.00%)  0          0                            int N, int p) {
+        .          .          .                  .                  .          .           .           .          .           
+        .          .          .                  .                  .          .           .           .          .             /* TODO: implement Xty = X^T * y here. */
+      210 ( 0.00%) 2 ( 0.14%) 2 ( 0.14%)         0                  0          0           0           0          0             for (int a = 0; a < p; a++) {        
+       50 ( 0.00%) 0          0                  0                  0          0           0           0          0               double sum = 0.0;                  
+4,000,250 ( 0.78%) 0          0                  0                  0          0           0           0          0               for (int i = 0; i < N; i++) {      
+2,000,000 ( 0.39%) 0          0          2,000,000 ( 1.32%) 1,125,050 ( 1.21%) 0           0           0          0                 sum += X[i * p + a] * y[i];      
+        .          .          .                  .                  .          .           .           .          .               }
+       50 ( 0.00%) 0          0                  0                  0          0          50 ( 0.00%) 50 ( 0.04%) 6 ( 0.00%)      Xty[a] = sum;                      
+        .          .          .                  .                  .          .           .           .          .             }
+        2 ( 0.00%) 0          0                  2 ( 0.00%)         1 ( 0.00%) 0           0           0          0           }
+
+--------------------------------------------------------------------------------
+-- Auto-annotated source: /home/ulc/cursos/curso363/projects/hpctools_linearregression/src/rng.c
+--------------------------------------------------------------------------------
+Ir                  I1mr       ILmr       Dr                 D1mr       DLmr       Dw                 D1mw       DLmw       
+
+-- line 2 ----------------------------------------
+         .          .          .                  .          .          .                  .          .          .           #include <math.h>
+         .          .          .                  .          .          .                  .          .          .           #include "rng.h"
+         .          .          .                  .          .          .                  .          .          .           
+         .          .          .                  .          .          .                  .          .          .           /* -------------------------------------------------------------------------
+         .          .          .                  .          .          .                  .          .          .            * Simple reproducible RNG (DO NOT MODIFY)
+         .          .          .                  .          .          .                  .          .          .            * ---------------------------------------------------------------------- */
+         .          .          .                  .          .          .                  .          .          .           static unsigned int rng_state;
+         .          .          .                  .          .          .                  .          .          .           
+         1 ( 0.00%) 0          0                  0          0          0                  0          0          0           void rng_seed(unsigned int seed) {
+         3 ( 0.00%) 1 ( 0.07%) 1 ( 0.07%)         1 ( 0.00%) 1 ( 0.00%) 1 ( 0.04%)         1 ( 0.00%) 1 ( 0.00%) 0             rng_state = seed ? seed : 1u;
+         1 ( 0.00%) 0          0                  1 ( 0.00%) 0          0                  0          0          0           }
+         .          .          .                  .          .          .                  .          .          .           
+         .          .          .                  .          .          .                  .          .          .           double rng_uniform(void) {
+ 1,020,050 ( 0.20%) 1 ( 0.07%) 1 ( 0.07%) 1,020,050 ( 0.67%) 0          0                  0          0          0             unsigned int x = rng_state;
+ 7,140,150 ( 1.40%) 0          0                  0          0          0                  0          0          0             x ^= x << 13;
+ 6,120,150 ( 1.20%) 1 ( 0.07%) 1 ( 0.07%)         0          0          0                  0          0          0             x ^= x >> 17;
+ 6,120,150 ( 1.20%) 0          0                  0          0          0                  0          0          0             x ^= x << 5;
+ 1,020,050 ( 0.20%) 0          0                  0          0          0          1,020,050 ( 6.76%) 0          0             rng_state = x;
+         .          .          .                  .          .          .                  .          .          .           
+ 6,120,150 ( 1.20%) 0          0          1,020,050 ( 0.67%) 0          0                  0          0          0             return (double)(x) / (double)UINT32_MAX;
+        50 ( 0.00%) 0          0                 50 ( 0.00%) 0          0                  0          0          0           }
+         .          .          .                  .          .          .                  .          .          .           
+ 1,020,000 ( 0.20%) 1 ( 0.07%) 1 ( 0.07%)         0          0          0                  0          0          0           double rng_gaussian(void) {
+         .          .          .                  .          .          .                  .          .          .             double u1 = rng_uniform();
+         .          .          .                  .          .          .                  .          .          .             double u2 = rng_uniform();
+ 3,060,000 ( 0.60%) 0          0          1,020,000 ( 0.67%) 0          0                  0          0          0             if (u1 < 1e-12) u1 = 1e-12;
+         .          .          .                  .          .          .                  .          .          .           
+13,260,000 ( 2.59%) 1 ( 0.07%) 1 ( 0.07%) 4,080,000 ( 2.69%) 0          0          4,080,000 (27.04%) 0          0             return sqrt(-2.0 * log(u1)) * cos(2.0 * M_PI * u2);
+ 2,040,000 ( 0.40%) 0          0          1,020,000 ( 0.67%) 0          0                  0          0          0           }
+
+--------------------------------------------------------------------------------
+Ir                   I1mr        ILmr        Dr                   D1mr                DLmr       Dw                 D1mw             DLmw             
+--------------------------------------------------------------------------------
+362,330,318 (70.87%) 25 ( 1.75%) 25 ( 1.80%) 112,280,388 (73.90%) 93,125,088 (100.0%) 2 ( 0.08%) 8,162,748 (54.10%) 130,057 (99.16%) 127,803 (99.24%)  events annotated
+

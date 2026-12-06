@@ -1,0 +1,21 @@
+# started on Sun Dec  6 21:54:13 2026
+
+
+ Performance counter stats for './bin/lr_O2 20000 50 42 0.5 gauss':
+
+       983 418 787      cycles:u                                                    
+       510 219 270      instructions:u            #    0,52  insn per cycle         
+       151 926 975      L1-dcache-loads:u                                           
+        93 212 491      L1-dcache-load-misses:u   #   61,35% of all L1-dcache accesses
+        68 296 320      LLC-loads:u                                                 
+           378 344      LLC-load-misses:u         #    0,55% of all LL-cache accesses
+       168 773 873      fp_scalar_double:u                                          
+                 0      fp_256b_packed_double:u                                     
+                 0      fp_512b_packed_double:u                                     
+
+       0,382943906 seconds time elapsed
+
+       0,372799000 seconds user
+       0,005953000 seconds sys
+
+

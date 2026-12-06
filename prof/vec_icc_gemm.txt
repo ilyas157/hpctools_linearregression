@@ -1,0 +1,61 @@
+Intel(R) Advisor can now assist with vectorization and show optimization
+  report messages with your source code.
+See "https://software.intel.com/en-us/intel-advisor-xe" for details.
+
+Intel(R) C Intel(R) 64 Compiler Classic for applications running on Intel(R) 64, Version 2021.3.0 Build 20210609_000000
+
+Compiler options: -Xlinker -rpath=/opt/cesga/2020/software/Core/intel/2021.3.0/compiler/2021.3.0/linux/compiler/lib/intel64 -O3 -march=native -std=gnu11 -qopt-report=3 -qopt-report-phase=vec -qopt-report-file=prof/vec_icc_gemm.txt -c -o /dev/null
+
+Begin optimization report for: compute_XtX(const double *, double *, int, int)
+
+    Report from: Vector optimizations [vec]
+
+
+LOOP BEGIN at src/gemm.c(18,3)
+<Multiversioned v1>
+   remark #15542: loop was not vectorized: inner loop was already vectorized
+
+   LOOP BEGIN at src/gemm.c(20,5)
+      remark #15542: loop was not vectorized: inner loop was already vectorized
+
+      LOOP BEGIN at src/gemm.c(23,7)
+         remark #15300: LOOP WAS VECTORIZED
+         remark #26013: Compiler has chosen to target XMM/YMM vector. Try using -qopt-zmm-usage=high to override
+         remark #15452: unmasked strided loads: 2 
+         remark #15475: --- begin vector cost summary ---
+         remark #15476: scalar cost: 8 
+         remark #15477: vector cost: 5.500 
+         remark #15478: estimated potential speedup: 1.430 
+         remark #15488: --- end vector cost summary ---
+      LOOP END
+
+      LOOP BEGIN at src/gemm.c(23,7)
+      <Remainder loop for vectorization>
+      LOOP END
+   LOOP END
+LOOP END
+
+LOOP BEGIN at src/gemm.c(18,3)
+<Multiversioned v2>
+   remark #15542: loop was not vectorized: inner loop was already vectorized
+
+   LOOP BEGIN at src/gemm.c(20,5)
+      remark #15542: loop was not vectorized: inner loop was already vectorized
+
+      LOOP BEGIN at src/gemm.c(23,7)
+         remark #15300: LOOP WAS VECTORIZED
+         remark #26013: Compiler has chosen to target XMM/YMM vector. Try using -qopt-zmm-usage=high to override
+         remark #15452: unmasked strided loads: 2 
+         remark #15475: --- begin vector cost summary ---
+         remark #15476: scalar cost: 8 
+         remark #15477: vector cost: 5.500 
+         remark #15478: estimated potential speedup: 1.430 
+         remark #15488: --- end vector cost summary ---
+      LOOP END
+
+      LOOP BEGIN at src/gemm.c(23,7)
+      <Remainder loop for vectorization>
+      LOOP END
+   LOOP END
+LOOP END
+===========================================================================

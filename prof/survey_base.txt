@@ -1,0 +1,18 @@
+
+Intel(R) Advisor Command Line Tool
+Copyright (C) 2009-2021 Intel Corporation. All rights reserved.
+Survey Data version="1.1.0"
+
+ID               Function Call Sites and Loops                Total Time   Self Time    Type    Why No Vectorization   Vector ISA   Compiler Estimated Gain   Average Trip Count   Min Trip Count   Max Trip Count   Call Count   Transformations   Source Location    Module     
+__________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+ 3   [loop in compute_XtX at gemm.c:23]                          26,940s     26,940s   Scalar                                                                                                                                                             gemm.c:23       lr_O2   
+ 6   [loop in compute_Xty at gemv.c:17]                           0,060s      0,060s   Scalar                                                                                                                                                             gemv.c:17       lr_O2   
+ 1   [loop in generate_data at linreg.c:59]                       0,620s      0,020s   Scalar                                                                                                                                                           linreg.c:59       lr_O2   
+ 4   [loop in compute_XtX at gemm.c:20]                          26,950s      0,010s   Scalar                                                                                                                                                             gemm.c:20       lr_O2   
+ 8   [loop in gaussian_elimination_solve at gaussian.c:78]        0,010s      0,010s   Scalar                                                                                                                                                         gaussian.c:78       lr_O2   
+ 2   [loop in generate_data at linreg.c:56]                       0,620s          0s   Scalar                                                                                                                                                           linreg.c:56       lr_O2   
+ 5   [loop in compute_XtX at gemm.c:18]                          26,950s          0s   Scalar                                                                                                                                                             gemm.c:18       lr_O2   
+ 7   [loop in compute_Xty at gemv.c:15]                           0,060s          0s   Scalar                                                                                                                                                             gemv.c:15       lr_O2   
+ 9   [loop in gaussian_elimination_solve at gaussian.c:75]        0,010s          0s   Scalar                                                                                                                                                         gaussian.c:75       lr_O2   
+10   [loop in gaussian_elimination_solve at gaussian.c:56]        0,010s          0s   Scalar                                                                                                                                                         gaussian.c:56       lr_O2   
+11   [loop in __libc_start_main]                                 27,640s          0s   Scalar                                                                                                                                                                         libc.so.6   

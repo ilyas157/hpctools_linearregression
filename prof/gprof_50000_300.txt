@@ -1,0 +1,43 @@
+Flat profile:
+
+Each sample counts as 0.01 seconds.
+  %   cumulative   self              self     total           
+ time   seconds   seconds    calls  ns/call  ns/call  name    
+ 98.98     23.00    23.00                             compute_XtX
+  0.73     23.17     0.17 15050000    11.31    11.31  rng_gaussian
+  0.22     23.22     0.05                             compute_Xty
+  0.17     23.26     0.04                             generate_data
+  0.04     23.27     0.01                             gaussian_elimination_solve
+  0.00     23.27     0.00      300     0.00     0.00  rng_uniform
+
+			Call graph
+
+
+granularity: each sample hit covers 2 byte(s) for 0.04% of 23.27 seconds
+
+index % time    self  children    called     name
+                                                 <spontaneous>
+[1]     98.8   23.00    0.00                 compute_XtX [1]
+-----------------------------------------------
+                                                 <spontaneous>
+[2]      0.9    0.04    0.17                 generate_data [2]
+                0.17    0.00 15050000/15050000     rng_gaussian [3]
+                0.00    0.00     300/300         rng_uniform [6]
+-----------------------------------------------
+                0.17    0.00 15050000/15050000     generate_data [2]
+[3]      0.7    0.17    0.00 15050000         rng_gaussian [3]
+-----------------------------------------------
+                                                 <spontaneous>
+[4]      0.2    0.05    0.00                 compute_Xty [4]
+-----------------------------------------------
+                                                 <spontaneous>
+[5]      0.0    0.01    0.00                 gaussian_elimination_solve [5]
+-----------------------------------------------
+                0.00    0.00     300/300         generate_data [2]
+[6]      0.0    0.00    0.00     300         rng_uniform [6]
+-----------------------------------------------
+
+Index by function name
+
+   [1] compute_XtX             [5] gaussian_elimination_solve [3] rng_gaussian
+   [4] compute_Xty             [2] generate_data           [6] rng_uniform

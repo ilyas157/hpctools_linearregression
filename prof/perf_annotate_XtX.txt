@@ -1,0 +1,90 @@
+ Percent |	Source code & Disassembly of lr_O2 for cycles:u (110054 samples, percent: local period)
+-------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         :          Disassembly of section .text:
+         :
+         :          0000000000001840 <compute_XtX>:
+         :          compute_XtX():
+         :          * ---------------------------------------------------------------------- */
+         :          void compute_XtX(const double X[], double XtX[], int N, int p)
+         :          {
+         :
+         :          /* TODO: implement XtX = X^T * X here. */
+         :          for (int a = 0; a < p; a++)
+    0.00 :   1840:   test   %ecx,%ecx
+    0.00 :   1842:   jle    18d8 <compute_XtX+0x98>
+         :          {
+    0.00 :   1848:   push   %r14
+    0.00 :   184a:   mov    %rdi,%r9
+    0.00 :   184d:   movslq %ecx,%rdi
+    0.00 :   1850:   mov    %rsi,%r14
+    0.00 :   1853:   push   %r13
+    0.00 :   1855:   lea    -0x1(%rcx),%r13d
+    0.00 :   1859:   mov    %edx,%esi
+    0.00 :   185b:   shl    $0x3,%rdi
+    0.00 :   185f:   push   %r12
+    0.00 :   1861:   not    %r13
+    0.00 :   1864:   mov    %ecx,%r12d
+    0.00 :   1867:   vxorpd %xmm1,%xmm1,%xmm1
+    0.00 :   186b:   push   %rbp
+    0.00 :   186c:   mov    %ecx,%r11d
+         :          for (int a = 0; a < p; a++)
+    0.00 :   186f:   xor    %ebp,%ebp
+         :          {
+    0.00 :   1871:   push   %rbx
+         :          for (int a = 0; a < p; a++)
+    0.00 :   1872:   xor    %ebx,%ebx
+    0.00 :   1874:   nopl   0x0(%rax)
+         :          {
+         :          for (int b = 0; b < p; b++)
+    0.00 :   1878:   movslq %ebp,%rax
+         :          {
+         :          double sum = 0.0;
+    0.00 :   187b:   mov    %rbx,%rcx
+    0.00 :   187e:   xor    %r8d,%r8d
+    0.00 :   1881:   lea    (%r14,%rax,8),%r10
+    0.00 :   1885:   nopl   (%rax)
+         :          for (int i = 0; i < N; i++)
+    0.00 :   1888:   mov    %r9,%rax
+    0.00 :   188b:   xor    %edx,%edx
+         :          double sum = 0.0;
+    0.00 :   188d:   vmovsd %xmm1,%xmm1,%xmm0
+         :          for (int i = 0; i < N; i++)
+    0.00 :   1891:   test   %esi,%esi
+    0.00 :   1893:   jle    18ac <compute_XtX+0x6c>
+    0.00 :   1895:   nopl   (%rax)
+    0.00 :   1898:   add    $0x1,%edx
+         :          {
+         :          sum += X[i * p + a] * X[p * i + b];
+   18.72 :   189b:   vmovsd (%rax),%xmm2
+   74.81 :   189f:   vfmadd231sd (%rax,%rcx,8),%xmm2,%xmm0
+         :          for (int i = 0; i < N; i++)
+    0.03 :   18a5:   add    %rdi,%rax
+    0.00 :   18a8:   cmp    %edx,%esi
+    6.44 :   18aa:   jne    1898 <compute_XtX+0x58>
+         :          }
+         :          XtX[a * p + b] = sum;
+    0.00 :   18ac:   vmovsd %xmm0,(%r10,%r8,8)
+         :          for (int b = 0; b < p; b++)
+    0.00 :   18b2:   add    $0x1,%r8
+    0.00 :   18b6:   add    $0x1,%rcx
+    0.00 :   18ba:   cmp    %r8,%r11
+    0.00 :   18bd:   jne    1888 <compute_XtX+0x48>
+         :          for (int a = 0; a < p; a++)
+    0.00 :   18bf:   sub    $0x1,%rbx
+    0.00 :   18c3:   add    %r12d,%ebp
+    0.00 :   18c6:   add    $0x8,%r9
+    0.00 :   18ca:   cmp    %rbx,%r13
+    0.00 :   18cd:   jne    1878 <compute_XtX+0x38>
+         :          }
+         :          }
+         :          }
+    0.00 :   18cf:   pop    %rbx
+    0.00 :   18d0:   pop    %rbp
+    0.00 :   18d1:   pop    %r12
+    0.00 :   18d3:   pop    %r13
+    0.00 :   18d5:   pop    %r14
+    0.00 :   18d7:   retq
+    0.00 :   18d8:   retq

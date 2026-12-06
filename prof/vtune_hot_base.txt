@@ -1,0 +1,12 @@
+Function                    CPU Time  CPU Time:Effective Time  CPU Time:Spin Time  CPU Time:Overhead Time  Module     Function (Full)             Source File  Start Address
+--------------------------  --------  -----------------------  ------------------  ----------------------  ---------  --------------------------  -----------  -------------
+compute_XtX                  26.650s                  26.650s                  0s                      0s  lr_O2      compute_XtX                 gemm.c       0x1840       
+func@0x7dcb0                  0.330s                   0.330s                  0s                      0s  libm.so.6  func@0x7dcb0                [Unknown]    0x7dcb0      
+func@0x772e0                  0.130s                   0.130s                  0s                      0s  libm.so.6  func@0x772e0                [Unknown]    0x772e0      
+rng_gaussian                  0.110s                   0.110s                  0s                      0s  lr_O2      rng_gaussian                rng.c        0x1f30       
+compute_Xty                   0.060s                   0.060s                  0s                      0s  lr_O2      compute_Xty                 gemv.c       0x18e0       
+rng_uniform                   0.020s                   0.020s                  0s                      0s  lr_O2      rng_uniform                 rng.c        0x1f34       
+generate_data                 0.010s                   0.010s                  0s                      0s  lr_O2      generate_data               linreg.c     0x1710       
+rng_uniform                   0.010s                   0.010s                  0s                      0s  lr_O2      rng_uniform                 rng.c        0x1f61       
+func@0x1070                   0.010s                   0.010s                  0s                      0s  lr_O2      func@0x1070                 [Unknown]    0x1070       
+gaussian_elimination_solve    0.010s                   0.010s                  0s                      0s  lr_O2      gaussian_elimination_solve  gaussian.c   0x1950       

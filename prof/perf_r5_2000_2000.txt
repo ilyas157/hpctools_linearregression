@@ -1,0 +1,10 @@
+# started on Sun Dec  6 21:57:29 2026
+
+
+ Performance counter stats for './bin/lr_O2 2000 2000 42 0.5 gauss' (5 runs):
+
+    67 694 615 087      cycles:u                                                      ( +-  0,34% )
+    67 599 070 224      instructions:u            #    1,00  insn per cycle           ( +-  0,00% )
+
+           26,4503 +- 0,0864 seconds time elapsed  ( +-  0,33% )
+

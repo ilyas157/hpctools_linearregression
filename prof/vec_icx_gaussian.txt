@@ -1,0 +1,20 @@
+src/gaussian.c:47:29: remark: loop not vectorized: call instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+         A[i * (p + 1) + j] = XtX[i * p + j];
+                            ^
+src/gaussian.c:43:4: remark: loop not vectorized: instruction cannot be vectorized [-Rpass-analysis=loop-vectorize]
+   for (int i = 0; i < p; i++)
+   ^
+src/gaussian.c:43:4: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+src/gaussian.c:78:10: remark: vectorized loop (vectorization width: 4, interleaved count: 4) [-Rpass=loop-vectorize]
+         for (int j = k; j < p + 1; j++)
+         ^
+src/gaussian.c:68:10: remark: vectorized loop (vectorization width: 4, interleaved count: 2) [-Rpass=loop-vectorize]
+         for (int j = 0; j < p + 1; j++)
+         ^
+src/gaussian.c:56:7: remark: loop not vectorized: value that could not be identified as reduction is used outside the loop [-Rpass-analysis=loop-vectorize]
+      for (int i = k + 1; i < p; i++)
+      ^
+src/gaussian.c:56:7: remark: loop not vectorized [-Rpass-missed=loop-vectorize]
+src/gaussian.c:87:7: remark: vectorized loop (vectorization width: 4, interleaved count: 4) [-Rpass=loop-vectorize]
+      for (int j = i + 1; j < p; j++)
+      ^
