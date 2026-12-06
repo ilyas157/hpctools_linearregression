@@ -26,7 +26,7 @@ for CFG in "20000 50" "50000 300" "2000 2000"; do
   TAG=$(echo $CFG | tr ' ' '_')
   perf stat -o prof/perf_$TAG.txt \
     -e cycles,instructions,L1-dcache-loads,L1-dcache-load-misses,LLC-loads,LLC-load-misses \
-    -e fp_arith_inst_retired.scalar_double,fp_arith_inst_retired.256b_packed_double,fp_arith_inst_retired.512b_packed_double \
+    -e cpu/event=0xc7,umask=0x01,name=fp_scalar_double/,cpu/event=0xc7,umask=0x10,name=fp_256b_packed_double/,cpu/event=0xc7,umask=0x40,name=fp_512b_packed_double/ \
     ./bin/lr_O2 $CFG 42 0.5 gauss
   perf stat -r 5 -o prof/perf_r5_$TAG.txt -e cycles,instructions \
     ./bin/lr_O2 $CFG 42 0.5 gauss > /dev/null
