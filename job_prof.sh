@@ -3,7 +3,6 @@
 #SBATCH -t 02:00:00
 #SBATCH -N 1
 #SBATCH -n 1
-#SBATCH --exclusive
 #SBATCH --mem=8G
 #SBATCH -o prof_%j.out
 
