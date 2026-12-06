@@ -1,0 +1,259 @@
+slurmstepd: info: Setting TMPDIR to /scratch/12397282. Previous errors about TMPDIR can be discarded
+cesga/2020 unloaded
+        Preparing the environment for use of the CESGA 2020 software stack.
+        Please rebuild modules cache: module --ignore-cache avail
+     
+cesga/2020 loaded
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) cesga/2020
+cesga/2020 unloaded
+        Preparing the environment for use of the CESGA 2020 software stack.
+        Please rebuild modules cache: module --ignore-cache avail
+     
+cesga/2020 loaded
+gcccore/system loaded
+intel/2021.3.0 loaded
+### gcc base 20000 50 rep1
+Max |beta - beta_true|: 0.008139
+XtX time:   0.235024 s
+Total time: 0.237615 s
+### gcc new 20000 50 rep1
+Max |beta - beta_true|: 0.008139
+XtX time:   0.013434 s
+Total time: 0.016171 s
+### icc base 20000 50 rep1
+Max |beta - beta_true|: 0.008139
+XtX time:   0.234183 s
+Total time: 0.236630 s
+### icc new 20000 50 rep1
+Max |beta - beta_true|: 0.008139
+XtX time:   0.013409 s
+Total time: 0.015995 s
+### icx base 20000 50 rep1
+Max |beta - beta_true|: 0.008139
+XtX time:   0.235661 s
+Total time: 0.238654 s
+### icx new 20000 50 rep1
+Max |beta - beta_true|: 0.008139
+XtX time:   0.008512 s
+Total time: 0.011029 s
+### gcc base 20000 50 rep2
+Max |beta - beta_true|: 0.008139
+XtX time:   0.236090 s
+Total time: 0.238734 s
+### gcc new 20000 50 rep2
+Max |beta - beta_true|: 0.008139
+XtX time:   0.013391 s
+Total time: 0.016085 s
+### icc base 20000 50 rep2
+Max |beta - beta_true|: 0.008139
+XtX time:   0.235638 s
+Total time: 0.238075 s
+### icc new 20000 50 rep2
+Max |beta - beta_true|: 0.008139
+XtX time:   0.013433 s
+Total time: 0.016075 s
+### icx base 20000 50 rep2
+Max |beta - beta_true|: 0.008139
+XtX time:   0.236796 s
+Total time: 0.239242 s
+### icx new 20000 50 rep2
+Max |beta - beta_true|: 0.008139
+XtX time:   0.008499 s
+Total time: 0.011050 s
+### gcc base 20000 50 rep3
+Max |beta - beta_true|: 0.008139
+XtX time:   0.237423 s
+Total time: 0.240077 s
+### gcc new 20000 50 rep3
+Max |beta - beta_true|: 0.008139
+XtX time:   0.013409 s
+Total time: 0.016279 s
+### icc base 20000 50 rep3
+Max |beta - beta_true|: 0.008139
+XtX time:   0.236709 s
+Total time: 0.239136 s
+### icc new 20000 50 rep3
+Max |beta - beta_true|: 0.008139
+XtX time:   0.013297 s
+Total time: 0.015931 s
+### icx base 20000 50 rep3
+Max |beta - beta_true|: 0.008139
+XtX time:   0.236359 s
+Total time: 0.238745 s
+### icx new 20000 50 rep3
+Max |beta - beta_true|: 0.008139
+XtX time:   0.008486 s
+Total time: 0.011067 s
+### gcc base 50000 300 rep1
+Max |beta - beta_true|: 0.007840
+XtX time:   20.075006 s
+Total time: 20.121872 s
+### gcc new 50000 300 rep1
+Max |beta - beta_true|: 0.007840
+XtX time:   1.581663 s
+Total time: 1.628913 s
+### icc base 50000 300 rep1
+Max |beta - beta_true|: 0.007840
+XtX time:   20.300556 s
+Total time: 20.344256 s
+### icc new 50000 300 rep1
+Max |beta - beta_true|: 0.007840
+XtX time:   0.878068 s
+Total time: 0.922628 s
+### icx base 50000 300 rep1
+Max |beta - beta_true|: 0.007840
+XtX time:   19.948189 s
+Total time: 19.994695 s
+### icx new 50000 300 rep1
+Max |beta - beta_true|: 0.007840
+XtX time:   1.036388 s
+Total time: 1.083414 s
+### gcc base 50000 300 rep2
+Max |beta - beta_true|: 0.007840
+XtX time:   20.029458 s
+Total time: 20.076003 s
+### gcc new 50000 300 rep2
+Max |beta - beta_true|: 0.007840
+XtX time:   1.658160 s
+Total time: 1.704377 s
+### icc base 50000 300 rep2
+Max |beta - beta_true|: 0.007840
+XtX time:   20.358955 s
+Total time: 20.403225 s
+### icc new 50000 300 rep2
+Max |beta - beta_true|: 0.007840
+XtX time:   0.878350 s
+Total time: 0.922896 s
+### icx base 50000 300 rep2
+Max |beta - beta_true|: 0.007840
+XtX time:   19.947857 s
+Total time: 19.994572 s
+### icx new 50000 300 rep2
+Max |beta - beta_true|: 0.007840
+XtX time:   1.019719 s
+Total time: 1.066585 s
+### gcc base 50000 300 rep3
+Max |beta - beta_true|: 0.007840
+XtX time:   20.041902 s
+Total time: 20.088728 s
+### gcc new 50000 300 rep3
+Max |beta - beta_true|: 0.007840
+XtX time:   1.653581 s
+Total time: 1.700749 s
+### icc base 50000 300 rep3
+Max |beta - beta_true|: 0.007840
+XtX time:   20.300589 s
+Total time: 20.344835 s
+### icc new 50000 300 rep3
+Max |beta - beta_true|: 0.007840
+XtX time:   0.878190 s
+Total time: 0.923131 s
+### icx base 50000 300 rep3
+Max |beta - beta_true|: 0.007840
+XtX time:   19.923434 s
+Total time: 19.970145 s
+### icx new 50000 300 rep3
+Max |beta - beta_true|: 0.007840
+XtX time:   1.020160 s
+Total time: 1.066850 s
+### gcc base 2000 2000 rep1
+Max |beta - beta_true|: 30.288211
+XtX time:   17.513991 s
+Total time: 18.737775 s
+### gcc new 2000 2000 rep1
+Max |beta - beta_true|: 30.288211
+XtX time:   4.187525 s
+Total time: 5.485899 s
+### icc base 2000 2000 rep1
+Max |beta - beta_true|: 30.288210
+XtX time:   17.496069 s
+Total time: 18.618365 s
+### icc new 2000 2000 rep1
+Max |beta - beta_true|: 30.288210
+XtX time:   4.260129 s
+Total time: 5.343130 s
+### icx base 2000 2000 rep1
+Max |beta - beta_true|: 30.288208
+XtX time:   19.997263 s
+Total time: 21.076977 s
+### icx new 2000 2000 rep1
+Max |beta - beta_true|: 30.288208
+XtX time:   4.012053 s
+Total time: 5.066026 s
+### gcc base 2000 2000 rep2
+Max |beta - beta_true|: 30.288211
+XtX time:   17.643473 s
+Total time: 18.879427 s
+### gcc new 2000 2000 rep2
+Max |beta - beta_true|: 30.288211
+XtX time:   4.037049 s
+Total time: 5.321923 s
+### icc base 2000 2000 rep2
+Max |beta - beta_true|: 30.288210
+XtX time:   16.303174 s
+Total time: 17.304487 s
+### icc new 2000 2000 rep2
+Max |beta - beta_true|: 30.288210
+XtX time:   4.012530 s
+Total time: 5.023912 s
+### icx base 2000 2000 rep2
+Max |beta - beta_true|: 30.288208
+XtX time:   19.417723 s
+Total time: 20.462950 s
+### icx new 2000 2000 rep2
+Max |beta - beta_true|: 30.288208
+XtX time:   3.940998 s
+Total time: 5.014155 s
+### gcc base 2000 2000 rep3
+Max |beta - beta_true|: 30.288211
+XtX time:   16.568189 s
+Total time: 17.779908 s
+### gcc new 2000 2000 rep3
+Max |beta - beta_true|: 30.288211
+XtX time:   4.121887 s
+Total time: 5.364120 s
+### icc base 2000 2000 rep3
+Max |beta - beta_true|: 30.288210
+XtX time:   16.528471 s
+Total time: 17.541619 s
+### icc new 2000 2000 rep3
+Max |beta - beta_true|: 30.288210
+XtX time:   4.087245 s
+Total time: 5.166445 s
+### icx base 2000 2000 rep3
+Max |beta - beta_true|: 30.288208
+XtX time:   19.358013 s
+Total time: 20.467983 s
+### icx new 2000 2000 rep3
+Max |beta - beta_true|: 30.288208
+XtX time:   3.826212 s
+Total time: 4.838353 s
+
+*****************************************************************************
+*                                                                           *
+*                    JOB EFFICIENCY REPORT (seff 12397282)                   *
+*                                                                           *
+*****************************************************************************
+
+Job ID: 12397282
+Cluster: finisterrae3
+User/Group: curso363/ulc
+State: COMPLETED (exit code 0)
+Cores: 1
+CPU Utilized: 00:07:07
+CPU Efficiency: 99.07% of 00:07:11 core-walltime
+Job Wall-clock time: 00:07:11
+Memory Utilized: 116.37 MB
+Memory Efficiency: 1.42% of 8.00 GB
+
+ +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ++   Memory Efficiency is too small. Please review the requested memory. ++
+ ++ It seems that you do not need that much memory so we recommend        ++
+ ++ requesting less memory in other similar jobs.                         ++
+ +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 
+*****************************************************************************
+

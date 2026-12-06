@@ -1,0 +1,8 @@
+src/gemm.c:19:3: missed: couldn't vectorize loop
+src/gemm.c:19:3: missed: not vectorized: multiple nested loops.
+src/gemm.c:21:5: missed: couldn't vectorize loop
+src/gemm.c:24:24: missed: not vectorized: complicated access pattern.
+src/gemm.c:23:7: optimized: loop vectorized using 64 byte vectors
+src/gemm.c:23:7: optimized:  loop versioned for vectorization because of possible aliasing
+src/gemm.c:23:7: optimized: loop vectorized using 32 byte vectors
+src/gemm.c:17:12: missed: statement clobbers memory: __builtin_memset (XtX_39(D), 0, _111);
