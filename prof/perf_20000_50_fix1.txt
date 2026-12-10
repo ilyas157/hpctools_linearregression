@@ -1,0 +1,21 @@
+# started on Thu Dec 10 19:20:36 2026
+
+
+ Performance counter stats for './bin/lr_opt 20000 50 42 0.5 gauss':
+
+       149 936 445      cycles:u                                                    
+       294 307 477      instructions:u            #    1,96  insn per cycle         
+        73 991 619      L1-dcache-loads:u                                           
+         1 329 845      L1-dcache-load-misses:u   #    1,80% of all L1-dcache accesses
+           724 360      LLC-loads:u                                                 
+            53 985      LLC-load-misses:u         #    7,45% of all LL-cache accesses
+        72 690 769      fp_scalar_double:u                                          
+             1 152      fp_256b_packed_double:u                                     
+        12 009 812      fp_512b_packed_double:u                                     
+
+       0,060617851 seconds time elapsed
+
+       0,052472000 seconds user
+       0,004863000 seconds sys
+
+

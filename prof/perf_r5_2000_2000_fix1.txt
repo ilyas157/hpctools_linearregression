@@ -1,0 +1,10 @@
+# started on Thu Dec 10 19:20:56 2026
+
+
+ Performance counter stats for './bin/lr_opt 2000 2000 42 0.5 gauss' (5 runs):
+
+    15 568 583 058      cycles:u                                                      ( +-  1,71% )
+     9 065 944 559      instructions:u            #    0,58  insn per cycle           ( +-  0,00% )
+
+            5,8452 +- 0,0996 seconds time elapsed  ( +-  1,70% )
+

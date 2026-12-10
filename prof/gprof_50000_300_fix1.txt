@@ -1,0 +1,39 @@
+Flat profile:
+
+Each sample counts as 0.01 seconds.
+  %   cumulative   self              self     total           
+ time   seconds   seconds    calls  ns/call  ns/call  name    
+ 85.03      1.64     1.64                             compute_XtX
+ 10.37      1.84     0.20 15050000    13.30    13.30  rng_gaussian
+  2.59      1.89     0.05                             compute_Xty
+  2.07      1.93     0.04                             generate_data
+  0.00      1.93     0.00      300     0.00     0.00  rng_uniform
+
+			Call graph
+
+
+granularity: each sample hit covers 2 byte(s) for 0.52% of 1.93 seconds
+
+index % time    self  children    called     name
+                                                 <spontaneous>
+[1]     85.0    1.64    0.00                 compute_XtX [1]
+-----------------------------------------------
+                                                 <spontaneous>
+[2]     12.4    0.04    0.20                 generate_data [2]
+                0.20    0.00 15050000/15050000     rng_gaussian [3]
+                0.00    0.00     300/300         rng_uniform [5]
+-----------------------------------------------
+                0.20    0.00 15050000/15050000     generate_data [2]
+[3]     10.4    0.20    0.00 15050000         rng_gaussian [3]
+-----------------------------------------------
+                                                 <spontaneous>
+[4]      2.6    0.05    0.00                 compute_Xty [4]
+-----------------------------------------------
+                0.00    0.00     300/300         generate_data [2]
+[5]      0.0    0.00    0.00     300         rng_uniform [5]
+-----------------------------------------------
+
+Index by function name
+
+   [1] compute_XtX             [2] generate_data           [5] rng_uniform
+   [4] compute_Xty             [3] rng_gaussian

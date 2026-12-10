@@ -1,0 +1,220 @@
+ Percent |	Source code & Disassembly of lr_opt for cycles:u (6393 samples, percent: local period)
+------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         :          Disassembly of section .text:
+         :
+         :          0000000000001850 <compute_XtX>:
+         :          compute_XtX():
+         :          *   XtX[a][b] = sum over i=0..N-1 of X[i][a] * X[i][b]
+         :          *
+         :          * Naive triple-nested loop. No blocking, no manual vectorization.
+         :          * ---------------------------------------------------------------------- */
+         :          void compute_XtX(const double X[], double XtX[], int N, int p)
+         :          {
+    0.00 :   1850:   push   %rbp
+         :          for (int k = 0; k < p * p; k++)
+    0.00 :   1851:   mov    %ecx,%eax
+         :          {
+    0.00 :   1853:   mov    %rsi,%r10
+         :          for (int k = 0; k < p * p; k++)
+    0.00 :   1856:   imul   %ecx,%eax
+         :          {
+    0.00 :   1859:   mov    %rsp,%rbp
+    0.00 :   185c:   push   %r15
+    0.00 :   185e:   push   %r14
+    0.00 :   1860:   push   %r13
+    0.00 :   1862:   push   %r12
+    0.00 :   1864:   mov    %rdi,%r12
+    0.00 :   1867:   push   %rbx
+    0.00 :   1868:   mov    %ecx,%ebx
+    0.00 :   186a:   and    $0xffffffffffffffc0,%rsp
+    0.00 :   186e:   sub    $0x40,%rsp
+    0.00 :   1872:   mov    %edx,0xc(%rsp)
+         :          for (int k = 0; k < p * p; k++)
+    0.00 :   1876:   test   %eax,%eax
+    0.00 :   1878:   je     1891 <compute_XtX+0x41>
+         :          XtX[k] = 0.0;
+    0.00 :   187a:   cltq
+    0.00 :   187c:   mov    %r10,%rdi
+    0.00 :   187f:   xor    %esi,%esi
+    0.00 :   1881:   lea    0x0(,%rax,8),%rdx
+    0.00 :   1889:   callq  1070 <memset@plt>
+    0.00 :   188e:   mov    %rax,%r10
+         :
+         :          for (int i = 0; i < N; i++) {
+    0.00 :   1891:   mov    0xc(%rsp),%eax
+    0.00 :   1895:   test   %eax,%eax
+    0.00 :   1897:   jle    1a9b <compute_XtX+0x24b>
+    0.00 :   189d:   test   %ebx,%ebx
+    0.00 :   189f:   jle    1a9b <compute_XtX+0x24b>
+    0.00 :   18a5:   movslq %ebx,%rax
+    0.00 :   18a8:   movl   $0x0,0x18(%rsp)
+    0.00 :   18b0:   mov    %ebx,%r14d
+    0.00 :   18b3:   mov    %r12,%rsi
+    0.00 :   18b6:   vmovq  %rax,%xmm6
+    0.00 :   18bb:   shl    $0x3,%rax
+    0.00 :   18bf:   and    $0xfffffff8,%r14d
+    0.00 :   18c3:   movq   $0x0,0x38(%rsp)
+    0.00 :   18cc:   vmovq  %rax,%xmm5
+    0.00 :   18d1:   lea    -0x1(%rbx),%eax
+    0.00 :   18d4:   mov    %eax,%edx
+    0.00 :   18d6:   lea    0x8(%r12),%rax
+    0.00 :   18db:   lea    (%rax,%rdx,8),%rdi
+    0.00 :   18df:   mov    %rax,0x28(%rsp)
+    0.00 :   18e4:   mov    %ebx,%eax
+    0.00 :   18e6:   mov    %rax,0x10(%rsp)
+    0.00 :   18eb:   mov    %ebx,%eax
+    0.00 :   18ed:   and    $0x7,%eax
+    0.00 :   18f0:   mov    %rdi,0x30(%rsp)
+    0.00 :   18f5:   mov    %ebx,%edi
+    0.00 :   18f7:   mov    %eax,0x20(%rsp)
+    0.00 :   18fb:   sub    $0x1,%eax
+    0.00 :   18fe:   shr    $0x3,%edi
+    0.00 :   1901:   mov    %edx,0x24(%rsp)
+    0.00 :   1905:   shl    $0x6,%rdi
+    0.00 :   1909:   mov    %eax,0x1c(%rsp)
+    0.00 :   190d:   nopl   (%rax)
+         :          const double *row = &X[i * p];
+         :          for (int a = 0; a < p; a++) {
+    0.00 :   1910:   mov    %r10,%rax
+         :          const double *row = &X[i * p];
+    0.00 :   1913:   mov    %rsi,%r8
+    0.00 :   1916:   xor    %r11d,%r11d
+    0.00 :   1919:   xor    %r9d,%r9d
+    0.00 :   191c:   nopl   0x0(%rax)
+         :          double xa = row[a];
+    0.00 :   1920:   mov    %rax,%rdx
+    0.00 :   1923:   sub    0x28(%rsp),%rdx
+    0.14 :   1928:   vmovsd (%r8),%xmm2
+         :          for (int b = 0; b < p; b++)
+    0.44 :   192d:   cmp    $0x30,%rdx
+    0.00 :   1931:   jbe    1ab0 <compute_XtX+0x260>
+    0.00 :   1937:   mov    0x24(%rsp),%ecx
+    0.00 :   193b:   cmp    $0x2,%ecx
+    0.00 :   193e:   jbe    1ab0 <compute_XtX+0x260>
+    0.00 :   1944:   cmp    $0x6,%ecx
+    0.00 :   1947:   jbe    1ade <compute_XtX+0x28e>
+    0.34 :   194d:   vbroadcastsd %xmm2,%zmm1
+         :          XtX[a * p + b] += xa * row[b];
+    0.00 :   1953:   xor    %edx,%edx
+    0.00 :   1955:   nopl   (%rax)
+   16.72 :   1958:   vmovupd (%rsi,%rdx,1),%zmm0
+   41.28 :   195f:   vfmadd213pd (%rax,%rdx,1),%zmm1,%zmm0
+   22.62 :   1966:   vmovupd %zmm0,(%rax,%rdx,1)
+         :          for (int b = 0; b < p; b++)
+    0.02 :   196d:   add    $0x40,%rdx
+    0.00 :   1971:   cmp    %rdi,%rdx
+   13.03 :   1974:   jne    1958 <compute_XtX+0x108>
+    0.00 :   1976:   cmp    %ebx,%r14d
+    0.00 :   1979:   je     1a42 <compute_XtX+0x1f2>
+    0.56 :   197f:   cmpl   $0x2,0x1c(%rsp)
+    0.16 :   1984:   mov    0x20(%rsp),%r13d
+    0.00 :   1989:   mov    %r14d,%ecx
+         :          XtX[a * p + b] += xa * row[b];
+    0.00 :   198c:   mov    %r14d,%edx
+    0.36 :   198f:   jbe    19dc <compute_XtX+0x18c>
+    0.00 :   1991:   lea    (%rdx,%r11,1),%r15
+    0.06 :   1995:   add    0x38(%rsp),%rdx
+    0.00 :   199a:   vbroadcastsd %xmm2,%ymm0
+    0.28 :   199f:   lea    (%r10,%r15,8),%r15
+    0.94 :   19a3:   vmovupd (%r12,%rdx,8),%xmm3
+    0.33 :   19a9:   vinsertf128 $0x1,0x10(%r12,%rdx,8),%ymm3,%ymm1
+    0.34 :   19b1:   mov    %r13d,%edx
+    0.00 :   19b4:   vmovupd (%r15),%xmm7
+    0.16 :   19b9:   vinsertf128 $0x1,0x10(%r15),%ymm7,%ymm4
+    0.23 :   19c0:   and    $0xfffffffc,%edx
+    0.02 :   19c3:   add    %edx,%ecx
+    0.30 :   19c5:   vfmadd132pd %ymm1,%ymm4,%ymm0
+    0.06 :   19ca:   vmovupd %xmm0,(%r15)
+    0.25 :   19cf:   vextractf64x2 $0x1,%ymm0,0x10(%r15)
+         :          for (int b = 0; b < p; b++)
+    0.00 :   19d7:   cmp    %edx,%r13d
+    0.38 :   19da:   je     1a42 <compute_XtX+0x1f2>
+         :          XtX[a * p + b] += xa * row[b];
+    0.00 :   19dc:   lea    (%r9,%rcx,1),%edx
+    0.00 :   19e0:   movslq %ecx,%r13
+    0.00 :   19e3:   movslq %edx,%rdx
+    0.00 :   19e6:   vmovsd (%rsi,%r13,8),%xmm1
+    0.00 :   19ec:   lea    0x0(,%r13,8),%r15
+    0.00 :   19f4:   lea    (%r10,%rdx,8),%rdx
+    0.00 :   19f8:   vfmadd213sd (%rdx),%xmm2,%xmm1
+    0.00 :   19fd:   vmovsd %xmm1,(%rdx)
+         :          for (int b = 0; b < p; b++)
+    0.00 :   1a01:   lea    0x1(%rcx),%edx
+    0.00 :   1a04:   cmp    %edx,%ebx
+    0.00 :   1a06:   jle    1a42 <compute_XtX+0x1f2>
+         :          XtX[a * p + b] += xa * row[b];
+    0.00 :   1a08:   add    %r9d,%edx
+    0.00 :   1a0b:   vmovsd 0x8(%rsi,%r15,1),%xmm1
+         :          for (int b = 0; b < p; b++)
+    0.00 :   1a12:   add    $0x2,%ecx
+         :          XtX[a * p + b] += xa * row[b];
+    0.00 :   1a15:   movslq %edx,%rdx
+    0.00 :   1a18:   lea    (%r10,%rdx,8),%rdx
+    0.00 :   1a1c:   vfmadd213sd (%rdx),%xmm2,%xmm1
+    0.00 :   1a21:   vmovsd %xmm1,(%rdx)
+         :          for (int b = 0; b < p; b++)
+    0.00 :   1a25:   cmp    %ecx,%ebx
+    0.00 :   1a27:   jle    1a42 <compute_XtX+0x1f2>
+         :          XtX[a * p + b] += xa * row[b];
+    0.00 :   1a29:   add    %r9d,%ecx
+    0.00 :   1a2c:   movslq %ecx,%rcx
+    0.00 :   1a2f:   lea    (%r10,%rcx,8),%rdx
+    0.00 :   1a33:   vmovsd (%rdx),%xmm3
+    0.00 :   1a37:   vfmadd132sd 0x10(%rsi,%r15,1),%xmm3,%xmm2
+    0.00 :   1a3e:   vmovsd %xmm2,(%rdx)
+         :          for (int a = 0; a < p; a++) {
+    0.00 :   1a42:   vmovq  %xmm5,%rcx
+    0.00 :   1a47:   add    $0x8,%r8
+    0.00 :   1a4b:   add    %ebx,%r9d
+    0.41 :   1a4e:   add    %rcx,%rax
+    0.00 :   1a51:   vmovq  %xmm6,%rcx
+    0.00 :   1a56:   add    %rcx,%r11
+    0.00 :   1a59:   cmp    %r8,0x30(%rsp)
+    0.56 :   1a5e:   jne    1920 <compute_XtX+0xd0>
+         :          for (int i = 0; i < N; i++) {
+    0.00 :   1a64:   vmovq  %xmm5,%rdx
+    0.00 :   1a69:   addl   $0x1,0x18(%rsp)
+    0.00 :   1a6e:   mov    0x18(%rsp),%eax
+    0.02 :   1a72:   vmovq  %xmm5,%rcx
+    0.00 :   1a77:   add    %rdx,0x30(%rsp)
+    0.00 :   1a7c:   add    %rdx,%rsi
+    0.00 :   1a7f:   vmovq  %xmm6,%rdx
+    0.00 :   1a84:   add    %rcx,0x28(%rsp)
+    0.00 :   1a89:   add    %rdx,0x38(%rsp)
+    0.00 :   1a8e:   cmp    %eax,0xc(%rsp)
+    0.00 :   1a92:   jne    1910 <compute_XtX+0xc0>
+    0.00 :   1a98:   vzeroupper
+         :          }
+         :          }
+         :          }
+    0.00 :   1a9b:   lea    -0x28(%rbp),%rsp
+    0.00 :   1a9f:   pop    %rbx
+    0.00 :   1aa0:   pop    %r12
+    0.00 :   1aa2:   pop    %r13
+    0.00 :   1aa4:   pop    %r14
+    0.00 :   1aa6:   pop    %r15
+    0.00 :   1aa8:   pop    %rbp
+    0.00 :   1aa9:   retq
+    0.00 :   1aaa:   nopw   0x0(%rax,%rax,1)
+         :          XtX[a * p + b] += xa * row[b];
+    0.00 :   1ab0:   mov    0x10(%rsp),%rcx
+    0.00 :   1ab5:   xor    %edx,%edx
+    0.00 :   1ab7:   nopw   0x0(%rax,%rax,1)
+    0.00 :   1ac0:   vmovsd (%rsi,%rdx,8),%xmm0
+    0.00 :   1ac5:   vfmadd213sd (%rax,%rdx,8),%xmm2,%xmm0
+    0.00 :   1acb:   vmovsd %xmm0,(%rax,%rdx,8)
+         :          for (int b = 0; b < p; b++)
+    0.00 :   1ad0:   add    $0x1,%rdx
+    0.00 :   1ad4:   cmp    %rcx,%rdx
+    0.00 :   1ad7:   jne    1ac0 <compute_XtX+0x270>
+    0.00 :   1ad9:   jmpq   1a42 <compute_XtX+0x1f2>
+         :          XtX[a * p + b] += xa * row[b];
+    0.00 :   1ade:   mov    %ebx,%r13d
+         :          for (int b = 0; b < p; b++)
+    0.00 :   1ae1:   xor    %ecx,%ecx
+         :          XtX[a * p + b] += xa * row[b];
+    0.00 :   1ae3:   xor    %edx,%edx
+    0.00 :   1ae5:   jmpq   1991 <compute_XtX+0x141>
